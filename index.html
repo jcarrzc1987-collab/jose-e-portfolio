@@ -616,6 +616,18 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
 }
+
+/* phone nav: keep logo and links on one tidy row */
+@media (max-width:560px){
+  .wrap>nav{gap:12px}
+  .logo{white-space:nowrap;font-size:17px;gap:8px;flex:none}
+  .logo i{width:28px;height:28px;font-size:12px}
+  .navlinks{flex-wrap:nowrap;gap:14px}
+  .navlinks a{font-size:14.5px;white-space:nowrap}
+  .gh-nav{width:30px;height:30px;flex:none}
+  .gh-nav svg{width:16px;height:16px}
+}
+@media (max-width:360px){.gh-nav{display:none}.logo{font-size:16px}}
 </style>
 
 <div class="bg" id="bg" aria-hidden="true"><canvas class="bg-gl" id="bgGl"></canvas><div class="bg-base"><div class="bg-img"></div></div><div class="bg-lit"><div class="bg-img"></div></div></div>
