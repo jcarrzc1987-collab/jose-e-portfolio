@@ -35,6 +35,7 @@ The site showcases three projects, each built for a different industry, inside o
 - `americas-motors.html`, `treact.html`, `financial-affairs.html`: the project sites shown in the previews
 - `shots/`: project preview images
 - `am/`: America's Motors photos
+- `Jose-Carrasco-Resume.pdf`: my résumé
 
 ## Run it locally
 
