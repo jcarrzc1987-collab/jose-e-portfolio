@@ -9,7 +9,7 @@ The site showcases three projects, each built for a different industry, inside o
 | Project | What it is | Code |
 | --- | --- | --- |
 | **America's Motors** | A dark, neon site for a Corvette and exotic car rental business in Tempe, AZ, built so renters can book fast from a phone. | [Americas-motor](https://github.com/jcarrzc1987-collab/Americas-motor) |
-| **Treact** | A light, friendly landing page for a React template marketplace, from headline to pricing plans. | [`treact.html`](treact.html) |
+| **Treact** | A landing page for a React template marketplace, rebuilt in React with Vite. | [treact-react](https://github.com/jcarrzc1987-collab/treact-react) |
 | **Financial Affairs** | A warm, calm site for an Arizona tax practice that guides visitors to the right service. | [accountant-website](https://github.com/jcarrzc1987-collab/accountant-website) |
 
 ## Features
