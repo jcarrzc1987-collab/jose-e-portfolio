@@ -17,7 +17,7 @@ The site showcases three projects, each built for a different industry, inside o
 - **Animated WebGL background** written as a custom fragment shader, with a canvas particle network that reacts to the cursor
 - **Live project previews:** each project runs inside the page, with desktop and phone views and a full-screen viewer
 - **Case studies** for every project, with next and previous navigation
-- **Contact form** that sends messages straight to my inbox through FormSubmit, with a fallback to the visitor's email app
+- **Contact form** that sends messages straight to my inbox through Web3Forms, with a fallback to the visitor's email app
 - **Portfolio assistant:** a chat widget that answers questions about my work, skills and availability
 - **Responsive layout** from small phones to wide desktops, with reduced-motion support
 - **A hidden easter egg** for curious visitors

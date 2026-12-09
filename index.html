@@ -1213,7 +1213,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   }
 
   // contact form: builds a ready-to-send email to Jose
-  var ME='jcarrzc1987@gmail.com',form=document.getElementById('ctForm'),note=document.getElementById('ctNote'),fb=document.getElementById('ctFallback'),lastMsg='',lastHref='';
+  var ME='jcarrzc1987@gmail.com',form=document.getElementById('ctForm'),note=document.getElementById('ctNote'),fb=document.getElementById('ctFallback'),lastMsg='',lastHref='',FORM_KEY='e2af5f6d-483d-4919-a5c5-4e6cf206f8d6';
   function kind(){return document.getElementById('kindHire').checked?'hiring':'business';}
   function setKind(){var h=kind()==='hiring';
     document.getElementById('orgLabel').textContent=h?'Company name':'Business name';
@@ -1234,17 +1234,16 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     var btn=document.getElementById('ctSend'),btnHTML=btn.innerHTML;
     btn.disabled=true;btn.textContent='Sending…';fb.hidden=true;note.textContent='Sending your message to Jose…';
     var ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
-    fetch('https://formsubmit.co/ajax/'+ME,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
-      body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_replyto:em2.value.trim(),
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
+      body:JSON.stringify({access_key:FORM_KEY,subject:subject,from_name:'Jose Carrasco Portfolio',replyto:em2.value.trim(),
         Type:h?'Hiring':'Business project',Name:n.value.trim(),Email:em2.value.trim(),Company:org.value.trim()||'(not given)',Message:m.value.trim()})})
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.success===true||d.success==='true'),msg:(d&&d.message)||('HTTP '+r.status)};});})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.success===true||d.success==='true'),msg:(d&&(d.message||(d.body&&d.body.message)))||('HTTP '+r.status)};});})
     .catch(function(err){return {ok:false,msg:'network error: '+(err&&err.message||err)};})
     .then(function(res){var sent=res.ok;if(!sent&&window.console)console.warn('Contact form:',res.msg);
       clearTimeout(timer);btn.disabled=false;btn.innerHTML=btnHTML;
       if(sent){var to=em2.value.trim();form.reset();setKind();
         note.textContent='Thanks! Your message was sent to Jose. He\'ll reply to '+to+'.';}
-      else{var act=/activ/i.test(res.msg);
-        note.textContent=act?'This form is waiting to be activated. Jose: check '+ME+' for the FormSubmit "Activate Form" email.':'Sorry, the message didn\'t go through. ('+res.msg+')';fb.hidden=false;}
+      else{note.textContent='Sorry, the message didn\'t go through. ('+res.msg+')';fb.hidden=false;}
     });
   });
   document.getElementById('openMailBtn').addEventListener('click',function(){if(lastHref)openMail(lastHref);});
