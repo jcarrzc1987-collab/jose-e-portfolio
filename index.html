@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Jose Carrasco Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,500&family=Caveat:wght@600&display=swap">
 <style>
@@ -637,16 +638,16 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
   <header class="hero" id="top">
     <div class="hero-main">
-      <span class="mono">Jose Carrasco · Software Engineer · Phoenix, Arizona</span>
+      <span class="mono">Jose Carrasco · Early-career Software Engineer · Phoenix, Arizona</span>
       <h1><span class="lead"><span class="w">I</span> <span class="w">engineer</span> <span class="w">for</span></span><span class="w swap"><span id="swap">anything.</span><span class="caret"></span></span></h1>
-      <p class="lede">A specialized software engineer who builds fast, reliable web apps, APIs and AI-powered features for any field, from car rentals to tax practices to SaaS.</p>
+      <p class="lede">An early-career software engineer who builds fast, reliable websites and web apps, and is growing into APIs and AI-powered features. My projects so far range from car rentals to tax practices to SaaS.</p>
       <div class="ctas">
         <a class="btn primary" href="#work">See my work <span class="arr">→</span></a>
         <a class="btn" href="#contact">Start a project</a>
       </div>
     </div>
     <aside class="hero-side">
-      <div class="status"><span class="dot"></span>Available for new projects</div>
+      <div class="status"><span class="dot"></span>Open to software engineering internships</div>
       <div class="fan">
         <button class="fcard f3" type="button" data-full="financial-affairs.html" data-name="Financial Affairs" aria-label="Open the Financial Affairs website"><img src="shots/fa.webp" alt="" loading="lazy"></button>
         <button class="fcard f2" type="button" data-full="treact.html" data-name="Treact" aria-label="Open the Treact website"><img src="shots/tr.webp" alt="" loading="lazy"></button>
@@ -911,8 +912,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <section id="about" class="about">
     <h2>About me</h2>
     <div class="about-body">
-      <p>I'm Jose Carrasco, a Phoenix-based, certified software engineer who builds software for any field. Whether it's a booking flow for a car rental business, a product page for a SaaS company or a service finder for a tax practice, I learn how the industry works and engineer around it.</p>
-      <p>I specialize in Anthropic development: building AI-powered features, assistants and integrations with Anthropic's API, alongside the websites they live in.</p>
+      <p>I'm Jose Carrasco, a Phoenix-based software engineer early in my career, certified through Frontend Simplified. I've built a booking flow for a car rental business, a product page for a SaaS company and a service finder for a tax practice, and each time I learned how the industry works and built around it.</p>
+      <p>I'm especially interested in Anthropic development: building AI-powered features and assistants with Anthropic's API, alongside the websites they live in.</p>
       <p>On America's Motors I learned how much the small things matter: how many taps it takes to call, whether a booking form fits on one phone screen, and how a neon glow can make a rental shop feel like a destination.</p>
       <div class="cert react">
         <div class="cert-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m9.5 9 1.8 1.8L14.8 7.3"/></svg></div>
@@ -932,7 +933,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
       <div class="ct-info">
         <span class="mono" style="color:inherit;opacity:.75">Contact</span>
         <h2>Let's work together.</h2>
-        <p>Need software for your business, or hiring a software engineer? Send me a note and I'll get back to you within one business day.</p>
+        <p>Hiring an intern, or need a website for your business? Send me a note and I'll get back to you within one business day.</p>
         <div class="copyrow">
           <span class="email" id="email">jcarrzc1987@gmail.com</span>
           <button class="copy" id="copybtn" type="button">Copy email</button>
@@ -954,10 +955,12 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
         </div>
         <label for="ctOrg"><span id="orgLabel">Business name</span><input id="ctOrg" name="org" autocomplete="organization"></label>
         <label for="ctMsg"><span id="msgLabel">Tell me about your project</span><textarea id="ctMsg" name="msg" rows="4" required></textarea></label>
-        <button class="copy send" type="submit">Write my email <span class="arr">→</span></button>
-        <p class="ct-note" id="ctNote" role="status">This opens your email app with everything filled in, ready to send.</p>
+        <input type="text" name="_honey" id="ctHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="copy send" type="submit" id="ctSend">Send message <span class="arr">→</span></button>
+        <p class="ct-note" id="ctNote" role="status" aria-live="polite">Your message goes straight to Jose's inbox. No email app needed.</p>
         <div class="ct-fallback" id="ctFallback" hidden>
-          <p>Email app didn't open? Copy your message and send it to <b>jcarrzc1987@gmail.com</b>.</p>
+          <p>The message couldn't be sent from here. You can open it in your email app, or copy it and send it to <b>jcarrzc1987@gmail.com</b>.</p>
+          <button class="copy" type="button" id="openMailBtn">Open in my email app</button>
           <button class="copy" type="button" id="copyMsg">Copy my message</button>
         </div>
       </form>
@@ -965,7 +968,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   </div>
 
   <footer>
-    <span class="mono">© 2026 Jose Carrasco · <a class="foot-gh" href="https://github.com/jcarrzc1987-collab/accountant-website/commits/main" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="mono">© 2026 Jose Carrasco · <a class="foot-gh" href="https://github.com/jcarrzc1987-collab/jose-e-portfolio-" target="_blank" rel="noopener">This site's code</a></span>
     <span class="mono">Designed &amp; built by Jose Carrasco · jcarrzc1987@gmail.com</span>
   </footer>
 </div>
@@ -1197,7 +1200,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   }
 
   // contact form: builds a ready-to-send email to Jose
-  var ME='jcarrzc1987@gmail.com',form=document.getElementById('ctForm'),note=document.getElementById('ctNote'),fb=document.getElementById('ctFallback'),lastMsg='';
+  var ME='jcarrzc1987@gmail.com',form=document.getElementById('ctForm'),note=document.getElementById('ctNote'),fb=document.getElementById('ctFallback'),lastMsg='',lastHref='';
   function kind(){return document.getElementById('kindHire').checked?'hiring':'business';}
   function setKind(){var h=kind()==='hiring';
     document.getElementById('orgLabel').textContent=h?'Company name':'Business name';
@@ -1213,10 +1216,24 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     var h=kind()==='hiring',who=n.value.trim()+(org.value.trim()?' ('+org.value.trim()+')':'');
     var subject=(h?'Hiring inquiry: ':'Website project: ')+who;
     lastMsg='Hi Jose,\n\n'+m.value.trim()+'\n\n'+n.value.trim()+(org.value.trim()?'\n'+org.value.trim():'')+'\n'+em2.value.trim();
-    openMail('mailto:'+ME+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastMsg));
-    note.textContent='Your email app should open with the message ready. Press send there to reach Jose.';
-    fb.hidden=false;
+    lastHref='mailto:'+ME+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lastMsg);
+    if(document.getElementById('ctHoney').value){note.textContent='Thanks! Your message was sent.';form.reset();setKind();return;}
+    var btn=document.getElementById('ctSend'),btnHTML=btn.innerHTML;
+    btn.disabled=true;btn.textContent='Sending…';fb.hidden=true;note.textContent='Sending your message to Jose…';
+    var ctl=('AbortController' in window)?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
+    fetch('https://formsubmit.co/ajax/'+ME,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
+      body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_replyto:em2.value.trim(),
+        Type:h?'Hiring':'Business project',Name:n.value.trim(),Email:em2.value.trim(),Company:org.value.trim()||'(not given)',Message:m.value.trim()})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return r.ok&&(d.success===true||d.success==='true');});})
+    .catch(function(){return false;})
+    .then(function(sent){
+      clearTimeout(timer);btn.disabled=false;btn.innerHTML=btnHTML;
+      if(sent){var to=em2.value.trim();form.reset();setKind();
+        note.textContent='Thanks! Your message was sent to Jose. He\'ll reply to '+to+'.';}
+      else{note.textContent='Sorry, the message didn\'t go through.';fb.hidden=false;}
+    });
   });
+  document.getElementById('openMailBtn').addEventListener('click',function(){if(lastHref)openMail(lastHref);});
   document.getElementById('copyMsg').addEventListener('click',function(){var b=this;
     var txt='To: '+ME+'\n\n'+lastMsg;
     try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy my message'},1600);},function(){b.textContent='Copy failed, select the text manually';});}catch(err){b.textContent='Copy failed, select the text manually';}});
@@ -1382,7 +1399,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   (function(){
     var EMAIL='jcarrzc1987@gmail.com';
     var FACTS=[
-      'Jose Carrasco is a specialized software engineer based in Phoenix, Arizona, who builds software for any field. He is available for new projects and open to hiring opportunities (full-time, part-time or contract).',
+      'Jose Carrasco is an early-career software engineer based in Phoenix, Arizona. He is looking for a software engineering internship, and is also open to entry-level roles and small website projects.',
       'He builds fast, reliable web apps, websites, APIs and AI-powered features for any industry, focused on results like more calls, bookings and sign-ups. He also designs the interfaces himself.',
       'Contact: email '+EMAIL+', or the contact form at the bottom of this page (choose "Business project" or "Hiring"). He replies within one business day.',
       'Project 1, America\'s Motors: a website for a 24-hour Corvette and exotic car rental business in Tempe, Arizona. Dark, neon look with tall condensed headlines. Features a booking request form with date checks, a filterable fleet of 12 cars in 4 classes with photo galleries, protection plans, a cinematic CSS intro with skip and replay, Google reviews and FAQ, and local SEO with business markup. Role: design, branding direction, front-end build.',
@@ -1391,9 +1408,9 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
       'Skills: visual identity and color systems, UI layout and typography, wireframes and prototypes, motion and micro-interactions, HTML5, CSS3, JavaScript, responsive mobile-first builds, working with APIs, AI-assisted coding, forms and booking flows, fast single-file sites, clear calls to action, local SEO and schema markup, accessibility and reduced motion, building trust with reviews, FAQs and contact paths.',
       'Process: 1 Discover (learn the business, customers and goals), 2 Design (visual direction, then layouts for phone and desktop), 3 Build (responsive development tested on phones, tablets and desktops), 4 Launch (go live, set up search and sharing details, hand off an easy way to update).',
       'Certification: Jose earned a Software Engineer certification from Frontend Simplified, a full software engineering program that covered everything from fundamentals to real-world apps, including working with APIs and coding with AI tools.',
-      'Anthropic development: Jose specializes in Anthropic development, building AI-powered features, assistants and integrations with Anthropic\'s API.',
+      'Anthropic development: Jose is focusing on Anthropic development, learning to build AI-powered features and assistants with Anthropic\'s API.',
       'APIs and AI: Jose engineers APIs, designing, building and connecting the APIs that power website features like forms, bookings and live data. He also does AI coding: he builds AI-powered features into websites and uses AI coding tools to build and ship faster.',
-      'GitHub: Jose\'s code for the America\'s Motors website (HTML, CSS and JavaScript) is on GitHub in its own repository at https://github.com/jcarrzc1987-collab/Americas-motor . His code for the Financial Affairs website is at https://github.com/jcarrzc1987-collab/accountant-website/commits/main , and the site is live on GitHub Pages at https://jcarrzc1987-collab.github.io/accountant-website/ .',
+      'GitHub: Jose\'s code for the America\'s Motors website (HTML, CSS and JavaScript) is on GitHub in its own repository at https://github.com/jcarrzc1987-collab/Americas-motor . His code for the Financial Affairs website is at https://github.com/jcarrzc1987-collab/accountant-website/commits/main , and the code for this portfolio website itself is at https://github.com/jcarrzc1987-collab/jose-e-portfolio- , and the site is live on GitHub Pages at https://jcarrzc1987-collab.github.io/accountant-website/ .',
       'This portfolio itself shows his skills: a live WebGL background, interactive effects, live previews of each project, and a working contact form.'
     ].join('\n');
 
@@ -1410,27 +1427,28 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
       copy:['Copy his email',function(b){copyEmail(b);}],
       gh:['Open his GitHub code',function(){openLink('https://github.com/jcarrzc1987-collab/accountant-website/commits/main');}],
       fagh:['Financial Affairs code',function(){openLink('https://github.com/jcarrzc1987-collab/accountant-website/commits/main');}],
+      pfgh:['This portfolio\'s code',function(){openLink('https://github.com/jcarrzc1987-collab/jose-e-portfolio-');}],
       amgh:['America\'s Motors code',function(){openLink('https://github.com/jcarrzc1987-collab/Americas-motor');}]
     };
     var INTENTS=[
       {k:['hi','hello','hey','hola','yo','good morning','good afternoon','good evening','sup'],a:"Hi there! I'm Jose's assistant. I can tell you about his projects, his skills (including APIs and AI coding), or help you hire him or start a website project. What would you like to know?",x:['work','hire','biz']},
       {k:['education','degree','school','college','certification','certified','certificate','frontend simplified','bootcamp','course','trained','training','software engineer'],a:"Jose earned his Software Engineer certification from Frontend Simplified. The program covered software engineering from the fundamentals through real-world apps, including working with APIs and coding with AI tools.",x:['about','hire']},
-      {k:['anthropic','claude','claude api','claude ai','anthropic api','sonnet','opus','haiku'],a:"Jose specializes in Anthropic development. He builds AI-powered features, assistants and integrations with Anthropic's API, and pairs them with the websites they live in. He also engineers APIs and does AI coding.",x:['hire','biz','about']},
-      {k:['api','apis','rest','endpoint','endpoints','backend','back-end','back end','integration','integrate','integrations','ai','artificial intelligence','ai coding','chatbot','chat bot','machine learning','llm','gpt','automation','automate','engineer','engineering','software'],a:"Yes! Jose engineers APIs: he designs, builds and connects the APIs that power website features like forms, bookings and live data. He also does AI coding, building AI-powered features into websites and using AI coding tools to build and ship faster. He specializes in Anthropic development, and he's a certified software engineer through Frontend Simplified.",x:['hire','biz','about']},
+      {k:['anthropic','claude','claude api','claude ai','anthropic api','sonnet','opus','haiku'],a:"Jose is focusing on Anthropic development: building AI-powered features and assistants with Anthropic's API, and pairing them with the websites they live in. He's actively growing his API and AI coding skills.",x:['hire','biz','about']},
+      {k:['api','apis','rest','endpoint','endpoints','backend','back-end','back end','integration','integrate','integrations','ai','artificial intelligence','ai coding','chatbot','chat bot','machine learning','llm','gpt','automation','automate','engineer','engineering','software'],a:"Jose is building his API skills: connecting website features like forms, bookings and live data to APIs. He also uses AI coding tools to build and ship faster, is focusing on Anthropic development, and is a certified software engineer through Frontend Simplified.",x:['hire','biz','about']},
       {k:['america','motors','corvette','car','rental','exotic','tempe','vehicle'],a:"America's Motors is a site for a 24-hour Corvette and exotic car rental business in Tempe. Jose gave it a dark, neon look and built a booking request form, a filterable fleet of 12 cars, protection plans and a cinematic intro, all tuned so renters can book fast from a phone.",x:['am','work']},
       {k:['treact','react','saas','template','landing','purple','pricing page','marketplace'],a:"Treact is a landing page for a marketplace selling React templates. It's light and friendly, with illustrations drawn in code, an email sign-up, three-tier pricing with a highlighted plan, and a mobile menu.",x:['tr','work']},
       {k:['financial','affairs','tax','accounting','accountant','irs','enrolled','bookkeeping'],a:"Financial Affairs is a site for a tax and accounting practice. Jose made a stressful subject feel calm, with warm colors, an elegant serif and an animated desert drawing, plus a \"Where do I start?\" finder, tabbed services and a deadline calendar.",x:['fa','work']},
       {k:['project','projects','work','portfolio','examples','sites','websites you','built','case'],a:"Jose has three case studies here: America's Motors (car rentals), Treact (a SaaS landing page) and Financial Affairs (tax and accounting). Each one has its own look, because he designs around each client's audience.",x:['am','tr','fa']},
       {k:['skill','skills','tool','tools','html','css','javascript','js','tech','stack','code','language','figma','wordpress','know'],a:"Jose works in HTML, CSS and JavaScript, building responsive, mobile-first sites. On the design side he does visual identity, layout and typography, wireframes, and motion. He also engineers APIs, does AI coding, and handles forms and booking flows, local SEO and accessibility.",x:['skills','work']},
       {k:['process','how do you work','steps','timeline','how long','approach','workflow'],a:"Jose works in four steps: Discover (your business and goals), Design (look and layouts for phone and desktop), Build (responsive and tested on every screen size), and Launch (go live, set up search and hand off easy updates). Timelines depend on the project, so the best way to get one is to send him the details.",x:['biz']},
-      {k:['hire','hiring','job','position','role','recruit','employ','employment','resume','cv','full-time','full time','part-time','contract','freelance','interview','team','company'],a:"Jose is open to hiring opportunities, including full-time, part-time and contract roles. The quickest way is the contact form: choose \"Hiring\" and include the role and how to apply. You can also email him at "+EMAIL+".",x:['hire','copy']},
+      {k:['hire','hiring','job','position','role','recruit','employ','employment','resume','cv','full-time','full time','part-time','contract','freelance','interview','team','company'],a:"Jose is looking for a software engineering internship, and is also open to entry-level roles. The quickest way is the contact form: choose \"Hiring\" and include the role and how to apply. You can also email him at "+EMAIL+".",x:['hire','copy']},
       {k:['price','prices','pricing','cost','costs','quote','budget','rate','rates','charge','how much','afford'],a:"Pricing depends on what your site needs. Send Jose a short note about your business and goals, and he'll reply with a free quote within one business day.",x:['biz','copy']},
       {k:['website','site for my','need a site','my business','redesign','new site','build me','make me','small business','client'],a:"Jose would love to hear about your business. Use the contact form, choose \"Business project\", and tell him what the site needs to do. He replies within one business day.",x:['biz','work']},
-      {k:['github','git hub','repo','repos','repository','repositories','source code','see his code','his code','code samples','open source'],a:"You can see Jose's code on GitHub: his America's Motors site (HTML, CSS and JavaScript) is in his Americas-motor repository, and his Financial Affairs website is in his accountant-website repository, which is also live on GitHub Pages.",x:['amgh','fagh']},
+      {k:['github','git hub','repo','repos','repository','repositories','source code','see his code','his code','code samples','open source'],a:"You can see Jose's code on GitHub: his America's Motors site (HTML, CSS and JavaScript) is in his Americas-motor repository, his Financial Affairs website is in his accountant-website repository, which is also live on GitHub Pages, and the code for this portfolio itself is in his jose-e-portfolio repository.",x:['amgh','fagh','pfgh']},
       {k:['contact','email','reach','talk','message','call','phone','get in touch','connect'],a:"You can email Jose at "+EMAIL+" or use the contact form at the bottom of the page. He replies within one business day.",x:['copy','biz','hire']},
       {k:['where','location','located','phoenix','arizona','based','remote','live'],a:"Jose is based in Phoenix, Arizona, and works with clients and teams locally and remotely.",x:['about']},
-      {k:['available','availability','free','open','taking','start'],a:"Yes, Jose is available for new projects and open to hiring opportunities right now.",x:['biz','hire']},
-      {k:['who','about','jose','yourself','background','experience'],a:"Jose Carrasco is a specialized software engineer in Phoenix who builds software for any field. His work ranges from a neon car rental site to a SaaS landing page to a calm tax practice site, and he engineers APIs and AI features too.",x:['about','work']},
+      {k:['available','availability','free','open','taking','start'],a:"Yes! Jose is looking for a software engineering internship right now, and he's also open to entry-level roles and website projects.",x:['biz','hire']},
+      {k:['who','about','jose','yourself','background','experience'],a:"Jose Carrasco is an early-career software engineer in Phoenix. His work ranges from a neon car rental site to a SaaS landing page to a calm tax practice site, and he's growing his API and AI skills.",x:['about','work']},
       {k:['mobile','phone','responsive','tablet','iphone','android'],a:"Every site Jose builds is mobile-first. His projects are tested on phones, tablets and desktops, with tap-to-call buttons and forms that fit on one phone screen.",x:['work']},
       {k:['seo','google','search','rank','ranking'],a:"Jose sets up local SEO basics: business details marked up for Google, clean page titles and descriptions, and link previews so the site looks right when shared.",x:['am']},
       {k:['secret','secrets','easter','egg','hidden','surprise','goku','rose','rosé','dragon ball','saiyan'],a:"A secret? I couldn't possibly say... but curious visitors have been known to find one. Meanwhile, want to see Jose's work?",x:['work']},
@@ -1526,5 +1544,6 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   });
 })();
 </script>
+
 
 </body></html>
