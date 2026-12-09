@@ -1237,13 +1237,14 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     fetch('https://formsubmit.co/ajax/'+ME,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl?ctl.signal:undefined,
       body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_replyto:em2.value.trim(),
         Type:h?'Hiring':'Business project',Name:n.value.trim(),Email:em2.value.trim(),Company:org.value.trim()||'(not given)',Message:m.value.trim()})})
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return r.ok&&(d.success===true||d.success==='true');});})
-    .catch(function(){return false;})
-    .then(function(sent){
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.success===true||d.success==='true'),msg:(d&&d.message)||('HTTP '+r.status)};});})
+    .catch(function(err){return {ok:false,msg:'network error: '+(err&&err.message||err)};})
+    .then(function(res){var sent=res.ok;if(!sent&&window.console)console.warn('Contact form:',res.msg);
       clearTimeout(timer);btn.disabled=false;btn.innerHTML=btnHTML;
       if(sent){var to=em2.value.trim();form.reset();setKind();
         note.textContent='Thanks! Your message was sent to Jose. He\'ll reply to '+to+'.';}
-      else{note.textContent='Sorry, the message didn\'t go through.';fb.hidden=false;}
+      else{var act=/activ/i.test(res.msg);
+        note.textContent=act?'This form is waiting to be activated. Jose: check '+ME+' for the FormSubmit "Activate Form" email.':'Sorry, the message didn\'t go through. ('+res.msg+')';fb.hidden=false;}
     });
   });
   document.getElementById('openMailBtn').addEventListener('click',function(){if(lastHref)openMail(lastHref);});
