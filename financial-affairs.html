@@ -671,13 +671,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script>
 (function(){
 /* ---------- SETTINGS ----------
-   endpoint: leave '' to use the built-in answers below (works on any host, no cost).
-   To use a live AI model later, set this to YOUR OWN server URL that forwards
-   {system, messages} to an AI API and returns {"reply":"..."}.
-   Never put an AI API key in this file — anyone can read it. */
-const CONFIG={endpoint:''};
+   endpoint: the URL of the chat server in /server (a Cloudflare Worker that calls the Claude API).
+   Leave '' to use only the built-in answers below (works on any host, no cost).
+   The server keeps the API key secret and uses its own copy of the system prompt,
+   so this page only sends the conversation. Never put an AI API key in this file:
+   anyone can read it. If the server is down or slow, the chat falls back to the built-in answers. */
+const CONFIG={endpoint:'',timeoutMs:15000,maxTurns:12};
 
-/* System prompt for the AI version — this is the purpose & audience design. */
+/* System prompt: the purpose and audience design. The live copy the AI uses lives in server/worker.js. */
 const SYSTEM_PROMPT=`You are the website assistant for Financial Affairs LLC, an Arizona tax and accounting practice run by Jaimee J Paine, IRS Enrolled Agent (EA).
 PURPOSE: Help visitors get fast, accurate answers about the firm's services and common tax questions, and connect them with Jaimee whenever you can't help or they ask for a person.
 AUDIENCE: The general public — individuals, families, small-business owners and nonprofits. Assume no tax knowledge. Many are stressed (IRS letters, back taxes), so be calm, brief, kind and solution-first. Most are on phones: keep replies to 2-4 short sentences.
@@ -807,7 +808,9 @@ function local(text){
 
 async function ai(text){
   try{
-    const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:SYSTEM_PROMPT,messages:history})});
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CONFIG.timeoutMs);
+    const recent=history.filter(m=>m.content!=='(scripted)').slice(-CONFIG.maxTurns);
+    const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:recent}),signal:ctl.signal}).finally(()=>clearTimeout(timer));
     if(!r.ok)throw 0;const j=await r.json();let txt=String(j.reply||'');if(!txt)throw 0;
     const h=txt.includes('[HANDOFF]');txt=txt.replace(/\[HANDOFF\]/g,'').trim();
     history.push({role:'assistant',content:txt});
